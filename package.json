@@ -1,0 +1,67 @@
+{
+  "name": "cascadest",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A matcher for CSS custom functions (@function), evaluated by the browser, for Vitest, Storybook and Playwright Test",
+  "keywords": [
+    "css",
+    "css-functions",
+    "custom-functions",
+    "@function",
+    "testing",
+    "matcher",
+    "vitest",
+    "playwright",
+    "storybook"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlbyIanna/cascadest.git"
+  },
+  "homepage": "https://github.com/AlbyIanna/cascadest#readme",
+  "bugs": "https://github.com/AlbyIanna/cascadest/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./matchers": {
+      "types": "./dist/matchers.d.ts",
+      "default": "./dist/matchers.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright.d.ts",
+      "default": "./dist/playwright.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "prepack": "npm run build",
+    "test": "tsc -p test && vitest run && playwright test"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.55.0",
+    "vitest": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "1.66.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

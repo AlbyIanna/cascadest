@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+dist/
+test-results/
+
+# OS and editor noise
+.DS_Store
+.idea/
+*.swp

@@ -1,0 +1,53 @@
+@import './tokens.css';
+
+@function --double(--value <length>) returns <length> {
+  result: calc(var(--value) * 2);
+}
+
+/* No declared types: the result is the text left after substitution. */
+@function --half(--value) {
+  result: calc(var(--value) / 2);
+}
+
+@function --space(--times <number>: 1) returns <length> {
+  result: calc(var(--gap) * var(--times));
+}
+
+@function --brand(--alpha <number>: 1) returns <color> {
+  result: rgb(102 51 153 / var(--alpha));
+}
+
+@function --lighter(--color <color>, --by <percentage>: 20%) returns <color> {
+  result: color-mix(in oklab, var(--color), white var(--by));
+}
+
+@function --first-font(--stack) {
+  result: var(--stack), sans-serif;
+}
+
+@function --columns() {
+  result: 1;
+  @media (min-width: 600px) {
+    result: 3;
+  }
+}
+
+@layer utilities {
+  @function --turn(--part <number>) returns <angle> {
+    result: calc(360deg * var(--part));
+  }
+}
+
+@function --ink() {
+  result: currentcolor;
+}
+
+@function --nothing() {
+  result: ;
+}
+
+@media print {
+  @function --on-paper() {
+    result: serif;
+  }
+}

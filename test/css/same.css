@@ -1,0 +1,8 @@
+/* A function that gives back its argument, next to a common reset: under it, an
+   element with a box is 0px high. */
+@function --same(--value) { result: var(--value); }
+:root { color-scheme: light dark; color: light-dark(#111, #eee); transition: all 1s; }
+@function --other-theme() { result: light-dark(white, red); }
+@function --themed() returns <color> { result: light-dark(white, black); }
+@function --typed(--value <color>) returns <color> { result: var(--value); }
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
