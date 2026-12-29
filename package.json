@@ -1,7 +1,6 @@
 {
   "name": "cascadest",
   "version": "0.3.0",
-  "private": true,
   "description": "A matcher for CSS custom functions (@function), evaluated by the browser, for Vitest, Storybook and Playwright Test",
   "keywords": [
     "css",
